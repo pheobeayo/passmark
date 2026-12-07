@@ -18,7 +18,7 @@
     "version": 1
   },
   "link_labels": {
-    "http://127.0.0.1:8081/formula_library": "Formula Library"
+    "https://passmark-formula-library.vercel.app/formula_library": "Formula Library"
   },
   "commondefs": {
     "replacement_strings": {
@@ -50,7 +50,7 @@
       "tools": [
         "tutor",
         "examiner",
-        "http://127.0.0.1:8081/formula_library"
+        "https://passmark-formula-library.vercel.app/formula_library"
       ]
     },
     {

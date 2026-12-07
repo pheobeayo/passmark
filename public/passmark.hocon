@@ -36,11 +36,11 @@
     },
 
     # The name the consent card shows for each partner network, keyed by the exact URL
-    # in the calling agent's "tools". This URL works only on this machine. Before hosting,
-    # put the Formula Library's https network URL here, in "tools" below, and its origin
+    # in the calling agent's "tools". Deployed partner. To test against a local copy instead,
+    # put http://127.0.0.1:8081/formula_library here, in "tools" below, and its origin
     # in allowed_peers in agent-manifest.json.
     "link_labels": {
-        "http://127.0.0.1:8081/formula_library": "Formula Library"
+        "https://passmark-formula-library.vercel.app/formula_library": "Formula Library"
     },
 
     "commondefs": {
@@ -114,7 +114,7 @@ How to work:
             "tools": [
                 "tutor",
                 "examiner",
-                "http://127.0.0.1:8081/formula_library"
+                "https://passmark-formula-library.vercel.app/formula_library"
             ]
         },
         {

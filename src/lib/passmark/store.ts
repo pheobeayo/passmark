@@ -24,7 +24,7 @@ export const BANK = bankJson as QuestionBank;
 
 /** The partner site's own page, for the assistant to link to. Set it per deployment. */
 export const FORMULA_LIBRARY_URL =
-  process.env.NEXT_PUBLIC_FORMULA_LIBRARY_URL ?? "http://127.0.0.1:8081/";
+  process.env.NEXT_PUBLIC_FORMULA_LIBRARY_URL ?? "https://passmark-formula-library.vercel.app/";
 
 const STORAGE_KEY = "passmark:v1";
 const MAX_ATTEMPTS_KEPT = 500;

@@ -17,6 +17,10 @@ It follows the
 and uses the browser runtime from the
 [agentic-web](https://github.com/cognizant-ai-labs/agentic-web) repository.
 
+**Live:** [passmark-lac.vercel.app](https://passmark-lac.vercel.app/) ·
+partner site [passmark-formula-library.vercel.app](https://passmark-formula-library.vercel.app/)
+· network URL `https://passmark-lac.vercel.app/passmark`
+
 > The questions are original WAEC-style practice questions written for PassMark. They are
 > not WAEC past questions.
 
@@ -38,6 +42,12 @@ npm install
 npm run dev            # PassMark on http://localhost:3000
 npm run peer:serve     # Formula Library on http://127.0.0.1:8081 (second terminal)
 ```
+
+The coach calls the deployed Formula Library by default. To test against the local copy,
+put `http://127.0.0.1:8081/formula_library` in `public/passmark.hocon` (`link_labels` and
+the coach's `tools`) and `http://127.0.0.1:8081` in `allowed_peers`, set
+`NEXT_PUBLIC_FORMULA_LIBRARY_URL=http://127.0.0.1:8081/` in `.env.local`, and run
+`npm run agents:build`.
 
 Open http://localhost:3000, open **⚙ AI model settings** in the assistant and connect a
 provider (Otari, OpenRouter, Google AI Studio, Groq…). The key stays in your browser.
@@ -105,17 +115,16 @@ Add questions to `public/data/question-bank.json`. Theory questions need a
    (no framework, no build). `vercel.json` there sets the CORS headers.
 2. **PassMark:** new Vercel project at the repo root. `next.config.ts` sets the CORS
    headers on the public agent files and the CSP on `runtime/sandbox-worker.js`.
-3. Replace the local partner URL `http://127.0.0.1:8081/formula_library` with the
-   deployed one (`https://<formula-library-domain>/formula_library`) in
-   `public/passmark.hocon` (`link_labels` and the coach's `tools`), and its origin in
-   `allowed_peers` in `public/agent-manifest.json`. Run `npm run agents:build`.
-4. Set `NEXT_PUBLIC_FORMULA_LIBRARY_URL` on the PassMark project to the Formula Library's
-   home page, so the coach links to it.
+3. The partner URL is already set to the deployed Formula Library
+   (`public/passmark.hocon` and `allowed_peers` in `public/agent-manifest.json`). If its
+   domain changes, update both and run `npm run agents:build`.
+4. `NEXT_PUBLIC_FORMULA_LIBRARY_URL` defaults to the deployed Formula Library home page;
+   set it on the Vercel project only to override it.
 5. Check both from the command line:
 
    ```bash
-   node tools/agentify-website/scripts/check_partner.mjs https://<formula-library-domain>/formula_library --origin https://<passmark-domain>
-   node tools/agentify-website/scripts/check_partner.mjs https://<passmark-domain>/passmark
+   node tools/agentify-website/scripts/check_partner.mjs https://passmark-formula-library.vercel.app/formula_library --origin https://passmark-lac.vercel.app
+   node tools/agentify-website/scripts/check_partner.mjs https://passmark-lac.vercel.app/passmark
    ```
 
 6. List both sites in the challenge repo's `docs/agentic_websites.md` if you want others to
