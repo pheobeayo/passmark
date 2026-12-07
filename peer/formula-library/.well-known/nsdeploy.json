@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "formula_library",
+      "front_man": "formula_librarian",
+      "aliases": [
+        "formula_library",
+        "formula_librarian"
+      ],
+      "url": "formula_library"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

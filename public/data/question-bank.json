@@ -1,0 +1,350 @@
+{
+  "version": 1,
+  "subject": "Mathematics",
+  "note": "Original WAEC-style practice questions written for PassMark. These are not WAEC past questions.",
+  "topics": [
+    {
+      "id": "quadratic-equations",
+      "name": "Quadratic equations",
+      "summary": "Solving ax² + bx + c = 0 by factorisation and by the quadratic formula.",
+      "keyIdeas": [
+        "Write the equation in the form ax² + bx + c = 0 before you start.",
+        "Factorisation: find two numbers whose product is ac and whose sum is b.",
+        "Quadratic formula: x = (−b ± √(b² − 4ac)) / 2a.",
+        "The discriminant b² − 4ac tells you the number of real roots: positive gives two, zero gives one, negative gives none."
+      ],
+      "commonMistakes": [
+        "Dropping the negative sign on b when substituting into the formula.",
+        "Dividing only part of the numerator by 2a.",
+        "Rounding too early, before the final answer."
+      ]
+    },
+    {
+      "id": "indices-logarithms",
+      "name": "Indices and logarithms",
+      "summary": "Laws of indices, fractional indices and evaluating logarithms.",
+      "keyIdeas": [
+        "aᵐ × aⁿ = aᵐ⁺ⁿ and aᵐ ÷ aⁿ = aᵐ⁻ⁿ.",
+        "a^(m/n) means the nth root of a, raised to the power m.",
+        "To solve an exponential equation, write both sides with the same base and equate the indices.",
+        "logₐ b = c means aᶜ = b."
+      ],
+      "commonMistakes": [
+        "Multiplying the bases instead of adding the indices.",
+        "Confusing logₐ b with b ÷ a."
+      ]
+    },
+    {
+      "id": "sequences-series",
+      "name": "Sequences and series",
+      "summary": "Arithmetic and geometric progressions: nth term and sum of n terms.",
+      "keyIdeas": [
+        "AP: Tₙ = a + (n − 1)d and Sₙ = n/2 [2a + (n − 1)d].",
+        "GP: Tₙ = arⁿ⁻¹ and Sₙ = a(rⁿ − 1)/(r − 1) when r > 1.",
+        "Two facts about an AP give two simultaneous equations in a and d."
+      ],
+      "commonMistakes": [
+        "Using n instead of n − 1 in the nth-term formula.",
+        "Mixing up the AP and GP formulas."
+      ]
+    },
+    {
+      "id": "trigonometry",
+      "name": "Trigonometry",
+      "summary": "Trigonometric ratios in right-angled triangles and their use in practical problems.",
+      "keyIdeas": [
+        "SOH CAH TOA: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.",
+        "sin²θ + cos²θ = 1.",
+        "sin 60° = √3/2, cos 60° = 1/2, sin 30° = 1/2, tan 45° = 1."
+      ],
+      "commonMistakes": [
+        "Choosing the wrong ratio for the sides given.",
+        "Calculator set to radians instead of degrees."
+      ]
+    },
+    {
+      "id": "statistics",
+      "name": "Statistics",
+      "summary": "Mean, median, mode and range of ungrouped data.",
+      "keyIdeas": [
+        "Mean = sum of values ÷ number of values.",
+        "Arrange the data in order before finding the median.",
+        "Range = highest value − lowest value."
+      ],
+      "commonMistakes": [
+        "Finding the median without arranging the data first.",
+        "Forgetting repeated values when counting."
+      ]
+    },
+    {
+      "id": "probability",
+      "name": "Probability",
+      "summary": "Simple and combined events, with and without replacement.",
+      "keyIdeas": [
+        "P(event) = number of favourable outcomes ÷ total number of outcomes.",
+        "For 'and' with independent steps, multiply the probabilities.",
+        "Without replacement, the total goes down by one after each draw.",
+        "For 'either order', add the probabilities of each order."
+      ],
+      "commonMistakes": [
+        "Keeping the same total on the second draw when there is no replacement.",
+        "Counting only one order for 'one of each'."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "QE-01",
+      "topic": "quadratic-equations",
+      "difficulty": "easy",
+      "type": "objective",
+      "marks": 1,
+      "prompt": "Find the roots of x² − 5x + 6 = 0.",
+      "options": [
+        { "key": "A", "text": "x = 2 or x = 3" },
+        { "key": "B", "text": "x = −2 or x = −3" },
+        { "key": "C", "text": "x = 1 or x = 6" },
+        { "key": "D", "text": "x = −1 or x = 6" }
+      ],
+      "answer": "A",
+      "workedSolution": "(x − 2)(x − 3) = 0, so x = 2 or x = 3."
+    },
+    {
+      "id": "QE-02",
+      "topic": "quadratic-equations",
+      "difficulty": "medium",
+      "type": "theory",
+      "marks": 3,
+      "prompt": "Solve the equation 2x² − 7x + 3 = 0.",
+      "markingScheme": {
+        "points": [
+          { "code": "M1", "marks": 1, "description": "Correct factorisation (2x − 1)(x − 3) = 0, or correct substitution into the quadratic formula." },
+          { "code": "A1", "marks": 1, "description": "x = 3" },
+          { "code": "A1", "marks": 1, "description": "x = 1/2 (or 0.5)" }
+        ],
+        "finalAnswer": "x = 3 or x = 1/2"
+      },
+      "workedSolution": "2x² − 7x + 3 = 2x² − 6x − x + 3 = 2x(x − 3) − 1(x − 3) = (2x − 1)(x − 3) = 0, so x = 1/2 or x = 3."
+    },
+    {
+      "id": "QE-03",
+      "topic": "quadratic-equations",
+      "difficulty": "hard",
+      "type": "theory",
+      "marks": 4,
+      "prompt": "Using the quadratic formula, solve 3x² + 4x − 2 = 0, giving your answers correct to two decimal places.",
+      "markingScheme": {
+        "points": [
+          { "code": "M1", "marks": 1, "description": "Correct substitution: x = (−4 ± √(4² − 4 × 3 × (−2))) / (2 × 3)." },
+          { "code": "M1", "marks": 1, "description": "Discriminant simplified to 40 (or √40 ≈ 6.325)." },
+          { "code": "A1", "marks": 1, "description": "x ≈ 0.39" },
+          { "code": "A1", "marks": 1, "description": "x ≈ −1.72" }
+        ],
+        "finalAnswer": "x ≈ 0.39 or x ≈ −1.72"
+      },
+      "workedSolution": "a = 3, b = 4, c = −2. b² − 4ac = 16 + 24 = 40, √40 ≈ 6.3246. x = (−4 + 6.3246)/6 ≈ 0.39 or x = (−4 − 6.3246)/6 ≈ −1.72."
+    },
+    {
+      "id": "IL-01",
+      "topic": "indices-logarithms",
+      "difficulty": "easy",
+      "type": "objective",
+      "marks": 1,
+      "prompt": "Evaluate 8^(2/3).",
+      "options": [
+        { "key": "A", "text": "4" },
+        { "key": "B", "text": "16" },
+        { "key": "C", "text": "2" },
+        { "key": "D", "text": "6" }
+      ],
+      "answer": "A",
+      "workedSolution": "8^(2/3) = (∛8)² = 2² = 4."
+    },
+    {
+      "id": "IL-02",
+      "topic": "indices-logarithms",
+      "difficulty": "medium",
+      "type": "theory",
+      "marks": 3,
+      "prompt": "Solve for x: 2^(x + 1) = 32.",
+      "markingScheme": {
+        "points": [
+          { "code": "B1", "marks": 1, "description": "32 written as 2⁵." },
+          { "code": "M1", "marks": 1, "description": "Indices equated: x + 1 = 5." },
+          { "code": "A1", "marks": 1, "description": "x = 4" }
+        ],
+        "finalAnswer": "x = 4"
+      },
+      "workedSolution": "2^(x + 1) = 2⁵, so x + 1 = 5 and x = 4."
+    },
+    {
+      "id": "IL-03",
+      "topic": "indices-logarithms",
+      "difficulty": "medium",
+      "type": "theory",
+      "marks": 4,
+      "prompt": "Without using tables or a calculator, evaluate log₂ 8 + log₃ 27 − log₅ 25.",
+      "markingScheme": {
+        "points": [
+          { "code": "B1", "marks": 1, "description": "log₂ 8 = 3" },
+          { "code": "B1", "marks": 1, "description": "log₃ 27 = 3" },
+          { "code": "B1", "marks": 1, "description": "log₅ 25 = 2" },
+          { "code": "A1", "marks": 1, "description": "Final answer 4" }
+        ],
+        "finalAnswer": "4"
+      },
+      "workedSolution": "log₂ 8 = 3, log₃ 27 = 3 and log₅ 25 = 2, so the value is 3 + 3 − 2 = 4."
+    },
+    {
+      "id": "SS-01",
+      "topic": "sequences-series",
+      "difficulty": "easy",
+      "type": "objective",
+      "marks": 1,
+      "prompt": "Find the nth term of the sequence 3, 7, 11, 15, …",
+      "options": [
+        { "key": "A", "text": "4n − 1" },
+        { "key": "B", "text": "4n + 3" },
+        { "key": "C", "text": "3n + 4" },
+        { "key": "D", "text": "n + 4" }
+      ],
+      "answer": "A",
+      "workedSolution": "a = 3 and d = 4, so Tₙ = 3 + (n − 1)4 = 4n − 1."
+    },
+    {
+      "id": "SS-02",
+      "topic": "sequences-series",
+      "difficulty": "medium",
+      "type": "theory",
+      "marks": 4,
+      "prompt": "The third term of an arithmetic progression is 11 and the seventh term is 27. Find the first term and the common difference.",
+      "markingScheme": {
+        "points": [
+          { "code": "B1", "marks": 1, "description": "Both equations: a + 2d = 11 and a + 6d = 27." },
+          { "code": "M1", "marks": 1, "description": "Correct method to eliminate a (or d)." },
+          { "code": "A1", "marks": 1, "description": "d = 4" },
+          { "code": "A1", "marks": 1, "description": "a = 3" }
+        ],
+        "finalAnswer": "First term a = 3, common difference d = 4"
+      },
+      "workedSolution": "a + 2d = 11 and a + 6d = 27. Subtracting gives 4d = 16, so d = 4, and a = 11 − 8 = 3."
+    },
+    {
+      "id": "SS-03",
+      "topic": "sequences-series",
+      "difficulty": "hard",
+      "type": "theory",
+      "marks": 3,
+      "prompt": "Find the sum of the first 10 terms of the geometric progression 2, 6, 18, …",
+      "markingScheme": {
+        "points": [
+          { "code": "B1", "marks": 1, "description": "Common ratio r = 3." },
+          { "code": "M1", "marks": 1, "description": "Correct substitution: S₁₀ = 2(3¹⁰ − 1)/(3 − 1)." },
+          { "code": "A1", "marks": 1, "description": "S₁₀ = 59 048" }
+        ],
+        "finalAnswer": "59 048"
+      },
+      "workedSolution": "a = 2 and r = 3. S₁₀ = 2(3¹⁰ − 1)/2 = 3¹⁰ − 1 = 59 049 − 1 = 59 048."
+    },
+    {
+      "id": "TR-01",
+      "topic": "trigonometry",
+      "difficulty": "easy",
+      "type": "objective",
+      "marks": 1,
+      "prompt": "If sin θ = 3/5 and θ is acute, find cos θ.",
+      "options": [
+        { "key": "A", "text": "4/5" },
+        { "key": "B", "text": "3/4" },
+        { "key": "C", "text": "5/4" },
+        { "key": "D", "text": "4/3" }
+      ],
+      "answer": "A",
+      "workedSolution": "In a 3–4–5 triangle the adjacent side is 4, so cos θ = 4/5."
+    },
+    {
+      "id": "TR-02",
+      "topic": "trigonometry",
+      "difficulty": "medium",
+      "type": "theory",
+      "marks": 3,
+      "prompt": "A ladder 10 m long leans against a vertical wall and makes an angle of 60° with the level ground. How high up the wall does the ladder reach? Give your answer in surd form and correct to one decimal place.",
+      "markingScheme": {
+        "points": [
+          { "code": "M1", "marks": 1, "description": "Correct ratio: h = 10 sin 60°." },
+          { "code": "A1", "marks": 1, "description": "h = 5√3 m" },
+          { "code": "A1", "marks": 1, "description": "h ≈ 8.7 m" }
+        ],
+        "finalAnswer": "5√3 m ≈ 8.7 m"
+      },
+      "workedSolution": "h = 10 sin 60° = 10 × √3/2 = 5√3 ≈ 8.66, so about 8.7 m."
+    },
+    {
+      "id": "ST-01",
+      "topic": "statistics",
+      "difficulty": "easy",
+      "type": "objective",
+      "marks": 1,
+      "prompt": "The mean of 4, 7, 9, 10 and x is 8. Find x.",
+      "options": [
+        { "key": "A", "text": "8" },
+        { "key": "B", "text": "10" },
+        { "key": "C", "text": "12" },
+        { "key": "D", "text": "9" }
+      ],
+      "answer": "B",
+      "workedSolution": "The total is 5 × 8 = 40, and 4 + 7 + 9 + 10 = 30, so x = 10."
+    },
+    {
+      "id": "ST-02",
+      "topic": "statistics",
+      "difficulty": "medium",
+      "type": "theory",
+      "marks": 3,
+      "prompt": "Find the median and the range of 12, 7, 15, 9, 7, 20, 11.",
+      "markingScheme": {
+        "points": [
+          { "code": "M1", "marks": 1, "description": "Data arranged in order: 7, 7, 9, 11, 12, 15, 20." },
+          { "code": "A1", "marks": 1, "description": "Median = 11" },
+          { "code": "B1", "marks": 1, "description": "Range = 13" }
+        ],
+        "finalAnswer": "Median 11, range 13"
+      },
+      "workedSolution": "In order: 7, 7, 9, 11, 12, 15, 20. The middle (4th) value is 11. Range = 20 − 7 = 13."
+    },
+    {
+      "id": "PR-01",
+      "topic": "probability",
+      "difficulty": "easy",
+      "type": "objective",
+      "marks": 1,
+      "prompt": "A fair die is tossed once. What is the probability of getting a number greater than 4?",
+      "options": [
+        { "key": "A", "text": "1/6" },
+        { "key": "B", "text": "1/3" },
+        { "key": "C", "text": "1/2" },
+        { "key": "D", "text": "2/3" }
+      ],
+      "answer": "B",
+      "workedSolution": "The favourable outcomes are 5 and 6, so the probability is 2/6 = 1/3."
+    },
+    {
+      "id": "PR-02",
+      "topic": "probability",
+      "difficulty": "hard",
+      "type": "theory",
+      "marks": 4,
+      "prompt": "A bag contains 5 red balls and 3 blue balls. Two balls are drawn one after the other without replacement. Find the probability that (a) both balls are red; (b) one ball of each colour is drawn.",
+      "markingScheme": {
+        "points": [
+          { "code": "M1", "marks": 1, "description": "(a) 5/8 × 4/7" },
+          { "code": "A1", "marks": 1, "description": "(a) 5/14" },
+          { "code": "M1", "marks": 1, "description": "(b) 5/8 × 3/7 + 3/8 × 5/7 (both orders)" },
+          { "code": "A1", "marks": 1, "description": "(b) 15/28" }
+        ],
+        "finalAnswer": "(a) 5/14  (b) 15/28"
+      },
+      "workedSolution": "(a) 5/8 × 4/7 = 20/56 = 5/14. (b) 5/8 × 3/7 + 3/8 × 5/7 = 15/56 + 15/56 = 30/56 = 15/28."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+// The Formula Library's data. The page, its site actions and its bridge all read it here.
+export const FORMULAS = [
+  { id: "quadratic-formula", topic: "Algebra", name: "Quadratic formula", formula: "x = (−b ± √(b² − 4ac)) / 2a", use: "Roots of ax² + bx + c = 0." },
+  { id: "discriminant", topic: "Algebra", name: "Discriminant", formula: "D = b² − 4ac", use: "D > 0: two real roots; D = 0: one repeated root; D < 0: no real roots." },
+  { id: "index-laws", topic: "Indices", name: "Laws of indices", formula: "aᵐ × aⁿ = aᵐ⁺ⁿ;  aᵐ ÷ aⁿ = aᵐ⁻ⁿ;  (aᵐ)ⁿ = aᵐⁿ;  a⁰ = 1;  a^(m/n) = (ⁿ√a)ᵐ", use: "Simplifying and solving with powers." },
+  { id: "log-laws", topic: "Logarithms", name: "Laws of logarithms", formula: "log(xy) = log x + log y;  log(x/y) = log x − log y;  log xⁿ = n log x", use: "Combining and expanding logarithms." },
+  { id: "ap-nth-term", topic: "Sequences", name: "AP nth term", formula: "Tₙ = a + (n − 1)d", use: "Any term of an arithmetic progression." },
+  { id: "ap-sum", topic: "Sequences", name: "AP sum", formula: "Sₙ = n/2 [2a + (n − 1)d]", use: "Sum of the first n terms of an arithmetic progression." },
+  { id: "gp-nth-term", topic: "Sequences", name: "GP nth term", formula: "Tₙ = arⁿ⁻¹", use: "Any term of a geometric progression." },
+  { id: "gp-sum", topic: "Sequences", name: "GP sum", formula: "Sₙ = a(rⁿ − 1)/(r − 1), r ≠ 1", use: "Sum of the first n terms of a geometric progression." },
+  { id: "gp-sum-infinity", topic: "Sequences", name: "GP sum to infinity", formula: "S∞ = a/(1 − r), |r| < 1", use: "Sum of a converging geometric progression." },
+  { id: "trig-ratios", topic: "Trigonometry", name: "Trigonometric ratios", formula: "sin θ = opp/hyp;  cos θ = adj/hyp;  tan θ = opp/adj", use: "Right-angled triangles." },
+  { id: "pythagoras", topic: "Trigonometry", name: "Pythagoras' theorem", formula: "a² + b² = c²", use: "Sides of a right-angled triangle, c the hypotenuse." },
+  { id: "sine-rule", topic: "Trigonometry", name: "Sine rule", formula: "a/sin A = b/sin B = c/sin C", use: "Any triangle, given a side and its opposite angle." },
+  { id: "cosine-rule", topic: "Trigonometry", name: "Cosine rule", formula: "a² = b² + c² − 2bc cos A", use: "Any triangle, given two sides and the included angle, or three sides." },
+  { id: "mean", topic: "Statistics", name: "Mean", formula: "x̄ = Σx / n;  for a frequency table x̄ = Σfx / Σf", use: "Average of a data set." },
+  { id: "probability", topic: "Probability", name: "Probability of an event", formula: "P(E) = favourable outcomes / total outcomes", use: "Equally likely outcomes." },
+  { id: "addition-rule", topic: "Probability", name: "Addition rule", formula: "P(A or B) = P(A) + P(B) − P(A and B)", use: "Either of two events." },
+  { id: "circle-area", topic: "Mensuration", name: "Area and circumference of a circle", formula: "A = πr²;  C = 2πr", use: "Circles." },
+  { id: "simple-interest", topic: "Commercial arithmetic", name: "Simple interest", formula: "I = PRT/100", use: "Principal P at R% a year for T years." },
+];

@@ -1,0 +1,89 @@
+{
+  "brand": "PassMark Study Coach",
+  "networks": [
+    {
+      "name": "passmark",
+      "front_man": "study_coach",
+      "hocon": "./passmark.network.json",
+      "description": "Your WAEC Mathematics study coach: explanations, practice questions, examiner-style marking of your working, and a study plan.",
+      "tags": [
+        "agentified-website",
+        "education",
+        "waec",
+        "mathematics"
+      ],
+      "sample_queries": [
+        "Explain how to solve a quadratic equation using the formula.",
+        "Give me three medium quadratic equations questions to practise.",
+        "Please mark my answer to SS-02.",
+        "Which topics am I weakest in? Make me a study plan.",
+        "What is the formula for the sum of a geometric progression?",
+        "Can you give me last year's WAEC English questions?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8081"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the student agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "passmark",
+    "front_man": "study_coach",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14532d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "passmark",
+        "front_man": "study_coach",
+        "aliases": [
+          "passmark",
+          "study_coach"
+        ],
+        "url": "passmark"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_study_state",
+      "get_topic_notes",
+      "find_questions",
+      "get_marking_scheme",
+      "get_student_answer",
+      "start_practice_set",
+      "record_attempt",
+      "save_study_plan"
+    ]
+  }
+}

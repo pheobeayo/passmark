@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored browser runtime, generated agent files and the agentify tooling.
+    "public/**",
+    "tools/**",
+    "peer/**",
   ]),
 ]);
 

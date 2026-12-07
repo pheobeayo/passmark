@@ -1,26 +1,193 @@
 @import "tailwindcss";
 
+/* Self-hosted fonts (@fontsource), imported in layout.tsx, so builds need no network. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-display-face: "Fraunces Variable";
+  --font-body: "Plus Jakarta Sans Variable";
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* PassMark palette: chalkboard green, chalk yellow and exercise-book paper. */
+@theme {
+  --color-board-50: #f0f7f2;
+  --color-board-100: #dbeee1;
+  --color-board-200: #b8dcc4;
+  --color-board-300: #86c19c;
+  --color-board-500: #2f855a;
+  --color-board-700: #1f5f3f;
+  --color-board-800: #14532d;
+  --color-board-900: #0f3d22;
+  --color-board-950: #08240f;
+  --color-chalk-100: #fff8dc;
+  --color-chalk-300: #fbe18a;
+  --color-chalk-400: #f5c542;
+  --color-chalk-600: #b7860b;
+  --color-paper: #faf7f0;
+  --color-ink: #1c1917;
+  --color-redpen: #b42318;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Exercise-book ruling for answer boxes. */
+.ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    color-mix(in srgb, var(--color-board-500) 18%, transparent) 27px,
+    color-mix(in srgb, var(--color-board-500) 18%, transparent) 28px
+  );
+  line-height: 28px;
+}
+
+/* ---------------------------------------------------------------------------------
+   Assistant (browser runtime). Adapted from the agentify-website skill's assistant.css.
+   The runtime reads these --ns-* variables. White text sits on --ns-primary and
+   --ns-accent, so both stay dark.
+   --------------------------------------------------------------------------------- */
+#agent-app {
+  --ns-font: var(--font-body), system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #1c1917;
+  --ns-primary: #14532d;
+  --ns-accent: #9a3412;
+  --ns-border: #d6d3c4;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f0f7f2;
+  --ns-muted: #57534e;
+}
+
+#agent-app.ns-composed-app [data-ns-slot="chat"] {
+  height: min(68vh, 640px);
+}
+#agent-app .ns-chat {
+  background: var(--ns-bg);
+}
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] {
+  width: auto;
+}
+#agent-app .ns-header {
+  flex-wrap: wrap;
+}
+#agent-app .ns-settings-body label {
+  margin: 4px 0;
+  font-weight: 400;
+}
+#agent-app .ns-w-label {
+  font-family: inherit;
+}
+#agent-app .ns-widget label {
+  margin: 0;
+}
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle {
+  font-weight: 400;
+}
+#agent-app .ns-w-toggle {
+  font-size: 13px;
+}
+#agent-app button {
+  margin: 0;
+}
+#agent-app .ns-w-choice {
+  color: var(--ns-fg);
+}
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover {
+  background: transparent;
+}
+#agent-app .ns-w-choice:disabled:hover {
+  background: #fafbfc;
+}
+#agent-app .ns-consent {
+  background: #fffbeb;
+}
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status {
+  display: none;
+}
+#agent-app .ns-msg {
+  overflow-wrap: break-word;
+}
+#agent-app .ns-consent-actions {
+  flex-wrap: wrap;
+}
+#agent-app .ns-consent-actions button {
+  white-space: nowrap;
+}
+
+/* Confirmation dialogs from public/site.js and the runtime sit under <body>. */
+body > dialog h2 {
+  margin: 0 0 12px;
+  font: 700 1.25em var(--font-display-face), Georgia, serif;
+}
+body > dialog button {
+  margin-right: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #14532d;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.assistant-review {
+  max-width: 640px;
+  width: 85%;
+  max-height: 85vh;
+  overflow: auto;
+  border: 1px solid #a8a29e;
+  border-radius: 14px;
+  padding: 24px;
+  font: 16px var(--font-body), system-ui, sans-serif;
+  margin: auto;
+}
+.assistant-review::backdrop {
+  background: rgb(8 36 15 / 0.45);
+}
+.assistant-review dl {
+  display: grid;
+  grid-template-columns: fit-content(40%) 1fr;
+  gap: 4px 16px;
+  margin: 12px 0;
+}
+.assistant-review dt {
+  font-weight: 600;
+}
+.assistant-review dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.assistant-review details {
+  margin: 12px 0;
+}
+.assistant-review pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+body > dialog .assistant-decline {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+}
+
+@media (max-width: 760px) {
+  .assistant-review dl {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .assistant-review dd {
+    margin-bottom: 8px;
+  }
 }

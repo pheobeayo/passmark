@@ -6,21 +6,32 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "agents:build": "node tools/agentify-website/scripts/build_network.mjs public/passmark.hocon --manifest public/agent-manifest.json",
+    "agents:check": "node tools/agentify-website/scripts/build_network.mjs public/passmark.hocon --manifest public/agent-manifest.json --check",
+    "peer:build": "node tools/agentify-website/scripts/build_network.mjs peer/formula-library/formula_library.hocon --manifest peer/formula-library/agent-manifest.json",
+    "peer:serve": "node tools/agentify-website/scripts/serve_site.mjs peer/formula-library --port 8081 --host 127.0.0.1"
   },
   "dependencies": {
-    "next": "16.5.0",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.88.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.0",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
-  }
+    "@tailwindcss/turbopack": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.5.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  },
+  "type": "module"
 }

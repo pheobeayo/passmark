@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Formula Library — secondary school Mathematics</title>
+    <meta name="description" content="Mathematics formulas for secondary school students, with an assistant that runs in your browser.">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <p class="eyebrow">Open agentic website</p>
+      <h1>Formula Library</h1>
+      <p>Secondary school Mathematics formulas, and what each one is for.</p>
+    </header>
+    <main>
+      <section aria-labelledby="formulas-heading">
+        <h2 id="formulas-heading">Formulas</h2>
+        <label for="formula-search">Search</label>
+        <input id="formula-search" type="search" placeholder="e.g. geometric, sine, interest">
+        <ul id="formula-list" class="formula-list"></ul>
+        <noscript>Please enable JavaScript to see the formulas.</noscript>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the Formula Library</h2>
+        <p>Ask for a formula and the assistant will find it and say what it is used for.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer>Formula Library · a partner site of PassMark · Open Agentic Web Challenge</footer>
+  </body>
+</html>

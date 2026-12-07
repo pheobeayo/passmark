@@ -1,0 +1,77 @@
+{
+  "brand": "Formula Library Assistant",
+  "networks": [
+    {
+      "name": "formula_library",
+      "front_man": "formula_librarian",
+      "hocon": "./formula_library.network.json",
+      "description": "Ask for a Mathematics formula and what it is used for.",
+      "tags": [
+        "agentified-website",
+        "education",
+        "mathematics"
+      ],
+      "sample_queries": [
+        "What is the formula for the sum of a geometric progression?",
+        "When do I use the cosine rule?",
+        "Which formulas are there for trigonometry?",
+        "Can you solve my homework for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "formula_library",
+    "front_man": "formula_librarian",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1e3a8a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "formula_library",
+        "front_man": "formula_librarian",
+        "aliases": [
+          "formula_library",
+          "formula_librarian"
+        ],
+        "url": "formula_library"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "find_formulas"
+    ]
+  }
+}
