@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/fraunces";
 import "@fontsource-variable/plus-jakarta-sans";
 import { AssistantShell } from "@/components/assistant-shell";
@@ -9,6 +9,10 @@ export const metadata: Metadata = {
   title: "PassMark — WAEC Mathematics study coach",
   description:
     "An open agentic website: practise WAEC-style Mathematics, get your working marked the way an examiner marks it, and follow a study plan. The agents run in your browser.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0f3d22",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
