@@ -46,6 +46,9 @@ export class AssistantMount {
     const status = document.querySelector("#assistant-status");
     const siteBase = new URL("./", import.meta.url).href;
     try {
+      // Plain advice in place of raw provider errors (see friendly-errors.js).
+      const { installFriendlyErrors } = await import("./friendly-errors.js");
+      installFriendlyErrors();
       // Load the runtime here, so a missing or broken runtime is reported too.
       const { boot } = await import("./runtime/index.js");
       const booted = await boot("#agent-app", {

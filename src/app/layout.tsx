@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/fraunces";
 import "@fontsource-variable/plus-jakarta-sans";
-import { AssistantDock } from "@/components/assistant-dock";
+import { AssistantShell } from "@/components/assistant-shell";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
@@ -18,9 +18,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         <div className="mx-auto grid max-w-7xl gap-8 px-4 pb-16 pt-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_420px]">
           <main className="min-w-0">{children}</main>
-          <aside className="lg:sticky lg:top-6 lg:self-start">
-            <AssistantDock />
-          </aside>
+          <AssistantShell />
         </div>
         <footer className="border-t border-stone-200 py-6 text-center text-xs text-stone-500">
           PassMark · Original WAEC-style practice questions, not WAEC past papers · Built for

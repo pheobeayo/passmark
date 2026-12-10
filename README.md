@@ -72,7 +72,8 @@ public/
 src/
   lib/passmark/store.ts      the page object: every rule lives here
   components/assistant-dock.tsx   installs window.PassMark.page, then loads /site.js
-  app/                       Home, Practice, Topics, Progress
+  app/                       Home, Practice, Topics, Progress, How it works
+public/friendly-errors.js    turns raw provider errors in the chat into plain advice
 peer/formula-library/        the partner agentic website (plain static site)
 tools/agentify-website/      build and check scripts, templates and references
 ```

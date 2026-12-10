@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import clsx from "clsx";
 import { CheckCircle2, MessageSquareText, XCircle } from "lucide-react";
 import type { Question } from "@/lib/passmark/types";
 import { passmark } from "@/lib/passmark/store";
 import { usePassMark } from "@/lib/passmark/use-passmark";
 import { askAssistant } from "@/lib/passmark/ask";
+import { SymbolBar } from "./symbol-bar";
 
 const DIFFICULTY_STYLE: Record<Question["difficulty"], string> = {
   easy: "bg-board-100 text-board-800",
@@ -19,6 +20,7 @@ export function QuestionCard({ question, index }: { question: Question; index: n
   const [chosen, setChosen] = useState<string | null>(null);
   const [showSolution, setShowSolution] = useState(false);
   const [asked, setAsked] = useState<boolean | null>(null);
+  const answerBox = useRef<HTMLTextAreaElement>(null);
 
   const draft = state.drafts[question.id] ?? "";
   const lastAttempt = [...state.attempts].reverse().find((a) => a.questionId === question.id);
@@ -89,7 +91,9 @@ export function QuestionCard({ question, index }: { question: Question; index: n
           <label htmlFor={`${question.id}-answer`} className="text-sm font-medium text-stone-700">
             Your working
           </label>
+          <SymbolBar target={answerBox} onChange={(text) => passmark.saveDraft(question.id, text)} />
           <textarea
+            ref={answerBox}
             id={`${question.id}-answer`}
             value={draft}
             onChange={(e) => passmark.saveDraft(question.id, e.target.value)}

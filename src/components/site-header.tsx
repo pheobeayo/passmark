@@ -10,6 +10,7 @@ const NAV = [
   { href: "/practice", label: "Practice" },
   { href: "/topics", label: "Topics" },
   { href: "/progress", label: "Progress" },
+  { href: "/how-it-works", label: "How it works" },
 ];
 
 export function SiteHeader() {
@@ -23,7 +24,7 @@ export function SiteHeader() {
           </span>
           <span className="font-display text-xl font-semibold tracking-tight">PassMark</span>
         </Link>
-        <nav aria-label="Main" className="flex items-center gap-1 text-sm">
+        <nav aria-label="Main" className="-mx-1 flex w-full items-center gap-1 overflow-x-auto text-sm sm:mx-0 sm:w-auto">
           {NAV.map((item) => {
             const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
             return (
@@ -32,7 +33,7 @@ export function SiteHeader() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={clsx(
-                  "rounded-md px-3 py-1.5 transition-colors",
+                  "shrink-0 rounded-md px-3 py-1.5 transition-colors",
                   active ? "bg-white/15 text-chalk-300" : "text-board-100 hover:bg-white/10",
                 )}
               >
@@ -40,12 +41,7 @@ export function SiteHeader() {
               </Link>
             );
           })}
-          <a
-            href="#assistant"
-            className="ml-1 rounded-md bg-chalk-400 px-3 py-1.5 font-semibold text-board-950 lg:hidden"
-          >
-            Ask coach
-          </a>
+
         </nav>
       </div>
     </header>

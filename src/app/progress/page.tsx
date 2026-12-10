@@ -10,6 +10,15 @@ export default function ProgressPage() {
   const progress = passmark.progressByTopic();
   const recent = [...state.attempts].reverse().slice(0, 15);
 
+  function loadSample() {
+    if (
+      state.attempts.length === 0 ||
+      window.confirm("Replace your marks in this browser with sample progress? Your own marks will be lost.")
+    ) {
+      passmark.loadSampleProgress();
+    }
+  }
+
   function reset() {
     if (window.confirm("Delete all your marks, answers and your study plan in this browser? This cannot be undone.")) {
       passmark.resetProgress();
@@ -23,14 +32,30 @@ export default function ProgressPage() {
           <h1 className="font-display text-3xl font-semibold text-board-900">Progress</h1>
           <p className="mt-1 text-stone-600">Saved in this browser only.</p>
         </div>
-        <button
-          type="button"
-          onClick={() => askAssistant("Which topics am I weakest in? Make me a study plan.")}
-          className="rounded-lg bg-chalk-400 px-4 py-2 text-sm font-semibold text-board-950 hover:bg-chalk-300"
-        >
-          Ask for a study plan
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={loadSample}
+            className="rounded-lg border border-board-300 px-4 py-2 text-sm font-semibold text-board-800 hover:bg-board-50"
+          >
+            Load sample progress
+          </button>
+          <button
+            type="button"
+            onClick={() => askAssistant("Which topics am I weakest in? Make me a study plan.")}
+            className="rounded-lg bg-chalk-400 px-4 py-2 text-sm font-semibold text-board-950 hover:bg-chalk-300"
+          >
+            Ask for a study plan
+          </button>
+        </div>
       </header>
+
+      {state.attempts.length === 0 && (
+        <p className="rounded-xl border border-chalk-300 bg-chalk-100 px-4 py-3 text-sm text-stone-800">
+          <strong>Trying PassMark for the first time?</strong> Select <em>Load sample progress</em> to
+          fill in a week of practice, then ask the coach for a study plan.
+        </p>
+      )}
 
       <section aria-labelledby="by-topic">
         <h2 id="by-topic" className="font-display text-xl font-semibold">By topic</h2>

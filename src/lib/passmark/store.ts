@@ -412,6 +412,52 @@ export class PassMarkStore {
     return { ok: true as const, studyPlan: plan, page: "/progress" };
   }
 
+  /**
+   * Page only: replace this browser's marks with a realistic sample history, so a visitor
+   * (or a judge) can ask for a study plan straight away. Strong in statistics and indices,
+   * weak in probability and sequences. The assistant has no action for this.
+   */
+  loadSampleProgress(): void {
+    const sample: [string, number, boolean[] | null, string?][] = [
+      ["ST-01", 1, null],
+      ["ST-02", 3, [true, true, true], "Clear ordering and correct median and range."],
+      ["IL-01", 1, null],
+      ["IL-02", 3, [true, true, true], "Good: 32 written as 2⁵ and indices equated."],
+      ["IL-03", 2, [true, true, false, false], "log₅ 25 is 2, not 5, because 25 = 5². That changed the final answer."],
+      ["TR-01", 1, null],
+      ["TR-02", 1, [true, false, false], "Right ratio, but sin 60° is √3/2, not 1/2."],
+      ["QE-01", 1, null],
+      ["QE-02", 2, [true, true, false], "Found x = 3 but dropped the second root, x = 1/2."],
+      ["QE-03", 1, [true, false, false, false], "Discriminant should be 16 + 24 = 40: watch the sign of c."],
+      ["SS-01", 0, null],
+      ["SS-02", 2, [true, true, false, false], "Equations right; solving slip gave d = 5. Check the subtraction."],
+      ["PR-01", 0, null],
+      ["PR-02", 1, [true, false, false, false], "(a) Right method, but 20/56 simplifies to 5/14, not 5/12. (b) Only one order was counted: add 3/8 × 5/7."],
+    ];
+    const start = Date.now() - 9 * 24 * 60 * 60 * 1000;
+    const attempts: Attempt[] = [];
+    sample.forEach(([questionId, marks, awarded, comment], i) => {
+      const q = this.question(questionId);
+      if (!q) return;
+      const breakdown =
+        awarded && q.markingScheme
+          ? q.markingScheme.points.map((p, j) => ({ code: p.code, awarded: awarded[j] ?? false }))
+          : undefined;
+      attempts.push({
+        id: newId("att"),
+        questionId,
+        topic: q.topic,
+        marksAwarded: marks,
+        maxMarks: q.marks,
+        markedBy: q.type === "theory" ? "examiner" : "page",
+        ...(breakdown ? { breakdown } : {}),
+        ...(comment ? { comment } : {}),
+        at: new Date(start + i * 15 * 60 * 60 * 1000).toISOString(),
+      });
+    });
+    this.commit({ attempts, studyPlan: null });
+  }
+
   /** Page only: wipe this browser's progress. The assistant has no action for this. */
   resetProgress(): void {
     this.commit({ ...EMPTY });
