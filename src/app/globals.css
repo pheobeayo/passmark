@@ -68,8 +68,10 @@ body {
   --ns-muted: #57534e;
 }
 
+/* The runtime gives .ns-chat a 480px minimum height, so its slot must never be shorter,
+   or the chat spills over the panels below on short windows and phones. */
 #agent-app.ns-composed-app [data-ns-slot="chat"] {
-  height: min(68vh, 640px);
+  height: clamp(480px, 68dvh, 640px);
 }
 #agent-app .ns-chat {
   background: var(--ns-bg);
