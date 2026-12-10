@@ -64,16 +64,21 @@ public/
   passmark.hocon             SOURCE of the agent network — edit this
   passmark.network.json      generated from the .hocon — do not edit
   links.json, agent-mcp.json, .well-known/   generated / discovery files
-  site.js                    boots the runtime into #agent-app, confirmation dialog
-  site-actions.js            the site's functions as website_* tools
-  bridge/bridge-actions.js   public reads shared with other agent sites
+  site.js, site-actions.js, friendly-errors.js, bridge/bridge-actions.js
+                             COMPILED from src/agent — not in git, do not edit
   data/question-bank.json    questions, marking schemes, topic notes (single source)
   runtime/                   browser runtime, copied unchanged
 src/
   lib/passmark/store.ts      the page object: every rule lives here
   components/assistant-dock.tsx   installs window.PassMark.page, then loads /site.js
   app/                       Home, Practice, Topics, Progress, How it works
-public/friendly-errors.js    turns raw provider errors in the chat into plain advice
+src/agent/                   the agent files, in TypeScript
+  site.ts                    boots the runtime into #agent-app, confirmation dialog
+  site-actions.ts            the site's functions as website_* tools
+  friendly-errors.ts         turns raw provider errors in the chat into plain advice
+  bridge/bridge-actions.ts   public reads shared with other agent sites
+  runtime-types.ts           types for the parts of the runtime these files use
+scripts/compile-agent.mjs    compiles src/agent to public/ with esbuild
 peer/formula-library/        the partner agentic website (plain static site)
 tools/agentify-website/      build and check scripts, templates and references
 ```
@@ -97,6 +102,22 @@ chat survives navigation.
 
 Other agent sites that call PassMark get only `get_topic_notes` and `find_questions`,
 through the bridge, and never any student's data.
+
+## The agent files are TypeScript
+
+The runtime loads its site files by URL from `public/`, so they must be plain JavaScript
+modules. They are written in TypeScript in `src/agent/`, type-checked with the rest of the
+app (`npm run typecheck`), and compiled one file at a time into `public/` by
+`npm run agent:compile`. `npm run dev`, `npm run build` and `npm run agents:build` run that
+step first; use `npm run agent:watch` alongside `next dev` to recompile on save. The
+compiled files are git-ignored, so `src/agent/` is the only source.
+
+On Vercel, keep the PassMark project's build command as `npm run build` (the default), so
+the compile step runs.
+
+The browser runtime in `public/runtime/` stays as published by Cognizant AI Lab, and the
+Formula Library (`peer/formula-library/`) stays plain JavaScript, because it is a static
+site with no build step.
 
 ## Changing the agents
 

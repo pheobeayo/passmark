@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Compiled from src/agent by `npm run agent:compile`
+/public/site.js
+/public/site-actions.js
+/public/friendly-errors.js
+/public/bridge/bridge-actions.js

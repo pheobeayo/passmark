@@ -10,6 +10,11 @@ const PREFIX = /^⚠️\s*LLM HTTP (\d{3}):\s*/;
 
 const SETTINGS = "⚙ AI model settings";
 
+declare global {
+  // Set once the observer is running, so a second call does nothing.
+  var __friendlyErrorsInstalled: boolean | undefined;
+}
+
 /**
  * Choose the advice for one HTTP status and response body.
  *
@@ -17,7 +22,7 @@ const SETTINGS = "⚙ AI model settings";
  * :param body: The start of the provider's response body.
  * :return: One or two plain sentences.
  */
-function adviceFor(status, body) {
+function adviceFor(status: number, body: string): string {
   const text = body.toLowerCase();
   if (status === 429) {
     return `The AI model is busy, or you have reached its limit for now. Wait a minute and try again, or choose another model in ${SETTINGS}.`;
@@ -46,18 +51,18 @@ function adviceFor(status, body) {
 /**
  * Rewrite one chat bubble if it holds a raw provider error.
  *
- * :param el: A chat message element.
+ * :param node: A node just added to the page.
  */
-function rewrite(el) {
-  if (!(el instanceof HTMLElement) || el.dataset.friendly || !el.classList.contains("ns-msg")) {
+function rewrite(node: Node): void {
+  if (!(node instanceof HTMLElement) || node.dataset.friendly || !node.classList.contains("ns-msg")) {
     return;
   }
-  const raw = el.textContent ?? "";
+  const raw = node.textContent ?? "";
   const match = PREFIX.exec(raw);
   if (!match) {
     return;
   }
-  el.dataset.friendly = "1";
+  node.dataset.friendly = "1";
   const status = Number(match[1]);
   const lead = document.createElement("p");
   lead.textContent = `⚠️ ${adviceFor(status, raw.slice(match[0].length))}`;
@@ -75,13 +80,13 @@ function rewrite(el) {
   code.style.overflowWrap = "anywhere";
   code.style.marginTop = "4px";
   details.append(summary, code);
-  el.replaceChildren(lead, details);
+  node.replaceChildren(lead, details);
 }
 
 /**
  * Start watching the page for provider errors in the chat. Safe to call more than once.
  */
-export function installFriendlyErrors() {
+export function installFriendlyErrors(): void {
   if (globalThis.__friendlyErrorsInstalled) {
     return;
   }

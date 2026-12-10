@@ -1,14 +1,36 @@
-// Mounts the assistant inside the existing page. Load it with:
-//   <script type="module" src="site.js"></script>
-// The page needs the mount markup from assistant-section.html.
-// PassMark is a Next.js app, so there is no page script to import. The app installs its
-// page object as window.PassMark.page (src/components/assistant-dock.tsx) and then loads
-// this module. reviewDetails() below uses that page object.
-const App = {
-  get page() {
-    return globalThis.PassMark.page;
-  },
-};
+// Mounts the assistant inside the page. The app loads the compiled public/site.js as a
+// module after installing the page object (src/components/assistant-dock.tsx).
+// Adapted from the agentify-website skill's templates/site.js.
+//
+// PassMark is a Next.js app, so there is no page script to import. reviewDetails() below
+// uses the page object the app installs as window.PassMark.page.
+
+import type { PassMarkStore } from "@/lib/passmark/store";
+import type { BreakdownLine } from "@/lib/passmark/types";
+import type { ConsentDecision, Engine, PendingAction, RuntimeModule } from "./runtime-types";
+
+interface DialogWords {
+  title: string;
+  sentence: string;
+  confirm: string;
+  decline: string;
+}
+
+interface DialogContent extends DialogWords {
+  details: Record<string, string>;
+  refusal?: string;
+  exact: string;
+}
+
+type Details = Record<string, string> & { refusal?: string };
+
+function page(): PassMarkStore {
+  const found = window.PassMark?.page;
+  if (!found) {
+    throw new Error("PassMark page object is missing: the app did not install it before boot.");
+  }
+  return found;
+}
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -18,62 +40,71 @@ const App = {
  * confirmation dialog, written for the visitor.
  */
 export class AssistantMount {
-  /**
-   * The first chat message once the visitor has a key: what the assistant can do here.
-   */
-  static GREETING = "Hi! I'm your PassMark study coach for WAEC-style Mathematics. I can explain a topic, set you practice questions, mark your written working the way an examiner would, and plan what to study next. I can also look up formulas in the Formula Library.";
+  /** The first chat message once the visitor has a key: what the assistant can do here. */
+  static GREETING =
+    "Hi! I'm your PassMark study coach for WAEC-style Mathematics. I can explain a topic, set you practice questions, mark your written working the way an examiner would, and plan what to study next. I can also look up formulas in the Formula Library.";
 
   /**
-   * The confirmation dialog's words for each irreversible action. Name each button after
-   * what it does, so that "Cancel" never has two meanings. With no irreversible action,
-   * leave this empty.
+   * The confirmation dialog's words for each irreversible action. Each button is named
+   * after what it does, so that "Cancel" never has two meanings.
    */
-  static DIALOGS = {
-    "record_attempt": {
+  static DIALOGS: Record<string, DialogWords> = {
+    record_attempt: {
       title: "Save this mark to your progress?",
-      sentence: "The examiner's mark below will be added to your progress record in this browser. The assistant cannot remove it afterwards; you can reset all progress yourself on the Progress page.",
+      sentence:
+        "The examiner's mark below will be added to your progress record in this browser. The assistant cannot remove it afterwards; you can reset all progress yourself on the Progress page.",
       confirm: "Save the mark",
       decline: "Don't save",
     },
   };
+
+  static engine: Engine | null = null;
+  static defaultReview: Engine["onActionConfirm"];
+  static defaultConsent: Engine["onConsent"];
 
   /**
    * Boot the runtime and report the result in the status line.
    *
    * :return: The runtime engine, or null when boot failed.
    */
-  static async start() {
-    const status = document.querySelector("#assistant-status");
+  static async start(): Promise<Engine | null> {
+    const status = document.querySelector<HTMLElement>("#assistant-status");
     const siteBase = new URL("./", import.meta.url).href;
     try {
-      // Plain advice in place of raw provider errors (see friendly-errors.js).
+      // Plain advice in place of raw provider errors (see friendly-errors.ts).
       const { installFriendlyErrors } = await import("./friendly-errors.js");
       installFriendlyErrors();
-      // Load the runtime here, so a missing or broken runtime is reported too.
-      const { boot } = await import("./runtime/index.js");
+      // Load the runtime here, so a missing or broken runtime is reported too. Its URL is
+      // built at run time, so the compiler leaves this import alone.
+      const runtimeUrl = new URL("runtime/index.js", siteBase).href;
+      const { boot } = (await import(/* webpackIgnore: true */ runtimeUrl)) as RuntimeModule;
       const booted = await boot("#agent-app", {
         originUrl: siteBase,
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
       });
-      AssistantMount.engine = booted.engine;
-      AssistantMount.defaultReview = booted.engine.onActionConfirm;
-      booted.engine.onActionConfirm = AssistantMount.review;
-      AssistantMount.defaultConsent = booted.engine.onConsent;
-      booted.engine.onConsent = AssistantMount.consent;
+      const engine = booted.engine;
+      AssistantMount.engine = engine;
+      AssistantMount.defaultReview = engine.onActionConfirm;
+      engine.onActionConfirm = AssistantMount.review;
+      AssistantMount.defaultConsent = engine.onConsent;
+      engine.onConsent = AssistantMount.consent;
       // Without a key the chat cannot answer yet. This is the same test as the
       // runtime's "API key required" badge in runtime/ui.js.
-      const needsKey = !booted.engine.mockLLM
-        && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
-      status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
-        : "Assistant connected to this page.";
+      const needsKey = !engine.mockLLM && (!engine.byokKey || engine.byokKey === "demo");
+      if (status) {
+        status.textContent = needsKey
+          ? "Assistant needs your AI provider key. Add it in AI model settings below."
+          : "Assistant connected to this page.";
+      }
       if (!needsKey) {
         AssistantMount.greet();
       }
-      return booted.engine;
+      return engine;
     } catch (error) {
       // The page must keep working without the assistant.
-      status.textContent = "The assistant could not load. You can still use the page directly.";
+      if (status) {
+        status.textContent = "The assistant could not load. You can still use the page directly.";
+      }
       console.error("Assistant startup failed", error);
       return null;
     }
@@ -83,7 +114,7 @@ export class AssistantMount {
    * Replace the runtime's general first chat message with GREETING. "New chat" keeps the
    * first message, so the greeting stays for the whole visit.
    */
-  static greet() {
+  static greet(): void {
     const first = document.querySelector("#ns-msgs .ns-msg.bot");
     if (first) {
       first.textContent = AssistantMount.GREETING;
@@ -95,22 +126,22 @@ export class AssistantMount {
    * in DIALOGS gets this page's dialog. Anything else, such as a partner site's action,
    * gets the runtime's own dialog.
    *
-   * :param items: The actions waiting for confirmation, each with action, origin, effect
-   *   and arguments.
+   * :param items: The actions waiting for confirmation.
    * :return: True when the visitor confirms.
    * :raises Error: The site's reason, when its own check refuses the action, or when a
    *   chat form bundles one of this page's DIALOGS actions with other actions.
    */
-  static async review(items) {
+  static async review(items: PendingAction[]): Promise<boolean> {
     let confirmed = false;
     const pageOrigin = new URL(document.URL).origin;
     // This page's dialog shows one action with its details and runs the site's own check.
-    // A chat form that bundles such an action with others would skip both, so nothing
-    // runs.
+    // A chat form that bundles such an action with others would skip both, so nothing runs.
     if (items.length > 1) {
       for (const item of items) {
         if (item.origin === pageOrigin && Object.hasOwn(AssistantMount.DIALOGS, item.action)) {
-          throw new Error(`Nothing ran. "${AssistantMount.DIALOGS[item.action].confirm}" needs its own confirmation, so ask the assistant to do that on its own.`);
+          throw new Error(
+            `Nothing ran. "${AssistantMount.DIALOGS[item.action].confirm}" needs its own confirmation, so ask the assistant to do that on its own.`,
+          );
         }
       }
     }
@@ -124,7 +155,7 @@ export class AssistantMount {
         // and gives the agent this reason as an "Error from tool" message.
         throw new Error(content.refusal);
       }
-      confirmed = await new Promise(AssistantMount.openDialog.bind(null, content));
+      confirmed = await new Promise<boolean>((resolve) => AssistantMount.openDialog(content, resolve));
     } else {
       confirmed = await AssistantMount.defaultReview(items);
     }
@@ -137,10 +168,9 @@ export class AssistantMount {
    * Focus the card while it waits, then put focus back in the chat.
    *
    * :param info: What the card shows, such as the partner's label and host and the request.
-   * :return: The card's answer, unchanged: "allow", "always" or "decline". The runtime
-   *   allows the call when this returns nothing.
+   * :return: The card's answer, unchanged: "allow", "always" or "decline".
    */
-  static async consent(info) {
+  static async consent(info: unknown): Promise<ConsentDecision> {
     // defaultConsent() adds the card at once. The card has no role, and the stylesheet
     // hides the status line while it waits, so name the card and focus its title.
     const answer = AssistantMount.defaultConsent(info);
@@ -155,15 +185,15 @@ export class AssistantMount {
    * Name the newest consent card after its title, for screen readers. Move focus to that
    * title when focus is in the chat or on the page body, not from the page's own form.
    */
-  static focusConsentCard() {
-    const cards = document.querySelectorAll("#ns-msgs .ns-consent");
+  static focusConsentCard(): void {
+    const cards = document.querySelectorAll<HTMLElement>("#ns-msgs .ns-consent");
     const card = cards[cards.length - 1];
-    const title = card ? card.querySelector(".ns-consent-title") : null;
-    if (!title) {
+    const title = card?.querySelector<HTMLElement>(".ns-consent-title");
+    if (!card || !title) {
       return;
     }
     card.setAttribute("role", "group");
-    card.setAttribute("aria-label", title.textContent);
+    card.setAttribute("aria-label", title.textContent ?? "");
     // A visitor typing in the page's own form keeps focus, and their keystrokes.
     const active = document.activeElement;
     if (active && active !== document.body && !active.closest("#agent-app")) {
@@ -179,58 +209,62 @@ export class AssistantMount {
    * Work out what the dialog says for one action: its words from DIALOGS, the readable
    * details and the exact call. This is plain data, so tests can check it.
    *
-   * :param item: An action waiting for confirmation, with action, origin, effect and
-   *   arguments.
-   * :return: The title, sentence, button labels, details, exact call text and the
-   *   site's refusal, if any.
+   * :param item: An action waiting for confirmation.
+   * :return: The dialog's words, details, exact call text and the site's refusal, if any.
    */
-  static dialogContent(item) {
-    let details = {};
+  static dialogContent(item: PendingAction): DialogContent {
+    let details: Details = {};
     try {
-      details = AssistantMount.reviewDetails(item.action, item.arguments) || {};
+      details = AssistantMount.reviewDetails(item.action, item.arguments);
     } catch (error) {
       // The dialog then opens the exact call, and the visitor decides.
       console.error("Could not add details to the confirmation dialog", error);
     }
+    const { refusal, ...shown } = details;
     return {
       ...AssistantMount.DIALOGS[item.action],
-      details: details,
-      refusal: details.refusal,
+      details: shown,
+      refusal,
       exact: `${item.action} on ${item.origin} (${item.effect})\n${JSON.stringify(item.arguments, null, 2)}`,
     };
   }
 
   /**
-   * Give the readable details of one irreversible action, such as items, total, name,
-   * email and what undoing it would cost, from the page's own read-only operations, so
-   * no rule is copied here. When the operation's own check refuses the call, return
+   * Give the readable details of one irreversible action from the page's own read-only
+   * check, so no rule is copied here. When that check refuses the call, return
    * {refusal: reason}, and review() opens no dialog.
    *
    * :param action: The action name.
    * :param args: The action's arguments.
    * :return: Details by label, {refusal: reason}, or {} when the action has none.
    */
-  static reviewDetails(action, args) {
+  static reviewDetails(action: string, args: Record<string, unknown>): Details {
     if (action !== "record_attempt") {
       return {};
     }
-    // The same read-only check recordAttempt runs first, so the dialog shows what it saves.
-    const check = App.page.checkAttempt(args);
-    if (!check.ok) {
-      return {refusal: check.reason};
-    }
-    const details = {
-      "Question": check.questionId,
-      "Topic": check.topic,
-      "Mark": check.marks,
+    const attempt = args as {
+      questionId: string;
+      marksAwarded: number;
+      breakdown?: BreakdownLine[];
+      comment?: string;
     };
-    if (Array.isArray(args.breakdown)) {
-      details["Mark points"] = args.breakdown
+    // The same read-only check recordAttempt runs first, so the dialog shows what it saves.
+    const check = page().checkAttempt(attempt);
+    if (!check.ok) {
+      return { refusal: check.reason };
+    }
+    const details: Details = {
+      Question: check.questionId,
+      Topic: check.topic,
+      Mark: check.marks,
+    };
+    if (Array.isArray(attempt.breakdown)) {
+      details["Mark points"] = attempt.breakdown
         .map((line) => `${line.code} ${line.awarded ? "✓" : "✗"}`)
         .join("  ");
     }
-    if (args.comment) {
-      details["Examiner's comment"] = args.comment;
+    if (attempt.comment) {
+      details["Examiner's comment"] = attempt.comment;
     }
     return details;
   }
@@ -242,7 +276,7 @@ export class AssistantMount {
    * :param content: What the dialog says, from dialogContent().
    * :param resolve: Receives true when the visitor confirms, and false otherwise.
    */
-  static openDialog(content, resolve) {
+  static openDialog(content: DialogContent, resolve: (confirmed: boolean) => void): void {
     const dialog = document.createElement("dialog");
     dialog.className = "assistant-review";
     dialog.setAttribute("aria-labelledby", "assistant-review-title");
@@ -278,13 +312,13 @@ export class AssistantMount {
     }
     const confirmButton = document.createElement("button");
     confirmButton.textContent = content.confirm;
-    confirmButton.addEventListener("click", dialog.close.bind(dialog, "confirm"));
+    confirmButton.addEventListener("click", () => dialog.close("confirm"));
     const declineButton = document.createElement("button");
     declineButton.className = "assistant-decline";
     declineButton.textContent = content.decline;
-    declineButton.addEventListener("click", dialog.close.bind(dialog, "decline"));
+    declineButton.addEventListener("click", () => dialog.close("decline"));
     // Escape also closes the dialog, without "confirm".
-    dialog.addEventListener("close", AssistantMount.finishDialog.bind(null, dialog, resolve));
+    dialog.addEventListener("close", () => AssistantMount.finishDialog(dialog, resolve));
     dialog.append(exact, confirmButton, declineButton);
     document.body.append(dialog);
     dialog.showModal();
@@ -296,7 +330,7 @@ export class AssistantMount {
    * :param dialog: The dialog that just closed.
    * :param resolve: Receives true when the visitor pressed the confirm button.
    */
-  static finishDialog(dialog, resolve) {
+  static finishDialog(dialog: HTMLDialogElement, resolve: (confirmed: boolean) => void): void {
     dialog.remove();
     resolve(dialog.returnValue === "confirm");
   }
@@ -306,14 +340,14 @@ export class AssistantMount {
    * page body. A chat form disables its controls when it is sent, so focus can fall to
    * the body, and the next Tab would start at the top of the page.
    */
-  static keepFocusInChat() {
+  static keepFocusInChat(): void {
     if (document.activeElement === document.body || document.activeElement === null) {
-      document.querySelector("#ns-input")?.focus();
+      document.querySelector<HTMLInputElement>("#ns-input")?.focus();
     }
   }
 }
 
-// Boot only in a browser. Node tests import this file to check the dialog's words.
+// Boot only in a browser.
 if (typeof window !== "undefined") {
   await AssistantMount.start();
 }

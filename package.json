@@ -3,15 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "npm run agent:compile && next dev",
+    "build": "npm run agent:compile && next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "agents:build": "node tools/agentify-website/scripts/build_network.mjs public/passmark.hocon --manifest public/agent-manifest.json",
-    "agents:check": "node tools/agentify-website/scripts/build_network.mjs public/passmark.hocon --manifest public/agent-manifest.json --check",
+    "agents:build": "npm run agent:compile && node tools/agentify-website/scripts/build_network.mjs public/passmark.hocon --manifest public/agent-manifest.json",
+    "agents:check": "npm run agent:compile && node tools/agentify-website/scripts/build_network.mjs public/passmark.hocon --manifest public/agent-manifest.json --check",
     "peer:build": "node tools/agentify-website/scripts/build_network.mjs peer/formula-library/formula_library.hocon --manifest peer/formula-library/agent-manifest.json",
-    "peer:serve": "node tools/agentify-website/scripts/serve_site.mjs peer/formula-library --port 8081 --host 127.0.0.1"
+    "peer:serve": "node tools/agentify-website/scripts/serve_site.mjs peer/formula-library --port 8081 --host 127.0.0.1",
+    "agent:compile": "node scripts/compile-agent.mjs",
+    "agent:watch": "node scripts/compile-agent.mjs --watch"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.1",
@@ -28,6 +30,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.0.2",
+    "esbuild": "^0.28.2",
     "eslint": "^10.16.0",
     "eslint-config-next": "^16.5.0",
     "tailwindcss": "^4.3.5",
