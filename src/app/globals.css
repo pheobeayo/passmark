@@ -39,6 +39,23 @@ body {
   color: var(--color-ink);
 }
 
+/* Hero background: the second photo fades in and out over the first. Visitors who ask
+   for less motion see the first photo only. */
+@keyframes hero-crossfade {
+  0%, 42% { opacity: 0; }
+  50%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.hero-crossfade {
+  opacity: 0;
+  animation: hero-crossfade 18s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-crossfade {
+    animation: none;
+  }
+}
+
 /* Exercise-book ruling for answer boxes. */
 .ruled {
   background-image: repeating-linear-gradient(

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import clsx from "clsx";
+import { toneAt } from "@/lib/card-tones";
 
 export const metadata = { title: "How it works — PassMark" };
 
@@ -142,17 +144,20 @@ export default function HowItWorksPage() {
       <section aria-labelledby="flow">
         <h2 id="flow" className="font-display text-2xl font-semibold text-board-900">In five steps</h2>
         <ol className="mt-4 space-y-3">
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="flex gap-4 rounded-xl border border-stone-200 bg-white p-4">
-              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-board-800 text-sm font-semibold text-white">
-                {i + 1}
-              </span>
-              <div>
-                <h3 className="font-semibold">{s.title}</h3>
-                <p className="mt-1 text-sm text-stone-600">{s.text}</p>
-              </div>
-            </li>
-          ))}
+          {STEPS.map((s, i) => {
+            const tone = toneAt(i);
+            return (
+              <li key={s.title} className={clsx("flex gap-4 rounded-xl border p-4", tone.card)}>
+                <span className={clsx("grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold", tone.badge)}>
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="font-semibold">{s.title}</h3>
+                  <p className={clsx("mt-1 text-sm", tone.muted)}>{s.text}</p>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </section>
 
@@ -222,12 +227,15 @@ export default function HowItWorksPage() {
       <section aria-labelledby="privacy">
         <h2 id="privacy" className="font-display text-2xl font-semibold text-board-900">What goes where</h2>
         <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-          {PRIVACY.map(([term, text]) => (
-            <div key={term} className="rounded-xl border border-stone-200 bg-white p-4">
-              <dt className="font-semibold">{term}</dt>
-              <dd className="mt-1 text-sm text-stone-600">{text}</dd>
-            </div>
-          ))}
+          {PRIVACY.map(([term, text], i) => {
+            const tone = toneAt(i);
+            return (
+              <div key={term} className={clsx("rounded-xl border p-4", tone.card)}>
+                <dt className="font-semibold">{term}</dt>
+                <dd className={clsx("mt-1 text-sm", tone.muted)}>{text}</dd>
+              </div>
+            );
+          })}
         </dl>
       </section>
 
