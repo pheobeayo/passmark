@@ -20,6 +20,8 @@
     "commondefs": {
         "replacement_strings": {
             "site_name": "Formula Library",
+
+            "maths_style": """Write all maths as plain text with Unicode symbols, for example x², √(b² − 4ac), ±, ×, ÷, ≤, π, θ and a/b. Never use LaTeX, backslash commands or $ signs: the chat cannot display them.""",
             "grounding_rules": """
 Facts come only from website_* tool results and from this conversation.
 If a result does not contain a fact, say you do not know. Do not guess.
@@ -72,6 +74,7 @@ You are the assistant on the {site_name} website. You help students find seconda
 How to work:
 - Search with one or two key words. If nothing matches, try another word once.
 - Give the formula exactly as the result shows it, with what it is used for, and the page link.
+- {maths_style}
 {cruse_rules}
 """,
             "tools": []
