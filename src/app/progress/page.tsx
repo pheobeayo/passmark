@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import clsx from "clsx";
+import { toneAt } from "@/lib/card-tones";
 import { passmark } from "@/lib/passmark/store";
 import { usePassMark } from "@/lib/passmark/use-passmark";
 import { askAssistant } from "@/lib/passmark/ask";
@@ -60,15 +62,15 @@ export default function ProgressPage() {
       <section aria-labelledby="by-topic">
         <h2 id="by-topic" className="font-display text-xl font-semibold">By topic</h2>
         <ul className="mt-3 space-y-3">
-          {progress.map((p) => (
-            <li key={p.topic} className="rounded-xl border border-stone-200 bg-white p-4">
+          {progress.map((p, i) => (
+            <li key={p.topic} className={clsx("rounded-xl border p-4", toneAt(i).card)}>
               <div className="flex items-baseline justify-between gap-2 text-sm">
                 <span className="font-semibold">{p.name}</span>
-                <span className="text-stone-600">
+                <span className={toneAt(i).muted}>
                   {p.percent === null ? "Not tried yet" : `${p.marksScored}/${p.marksPossible} marks · ${p.percent}%`}
                 </span>
               </div>
-              <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-stone-100" aria-hidden>
+              <div className="mt-2 h-3 overflow-hidden rounded-full bg-white ring-1 ring-black/10" aria-hidden>
                 <div
                   className={
                     p.percent === null
@@ -90,17 +92,17 @@ export default function ProgressPage() {
       <section aria-labelledby="plan">
         <h2 id="plan" className="font-display text-xl font-semibold">Study plan</h2>
         {state.studyPlan ? (
-          <div className="mt-3 rounded-2xl border border-board-200 bg-board-50 p-5">
+          <div className="mt-3 rounded-2xl border border-stone-200 bg-white p-5">
             <p className="text-sm">{state.studyPlan.summary}</p>
             <ol className="mt-4 space-y-3">
               {state.studyPlan.steps.map((s, i) => (
-                <li key={i} className="rounded-lg bg-white p-3 text-sm">
+                <li key={i} className={clsx("rounded-lg border p-3 text-sm", toneAt(i).card)}>
                   <p className="font-semibold">
                     {i + 1}. {passmark.topicName(s.topic)}
                   </p>
-                  <p className="text-stone-700">{s.focus}</p>
+                  <p className={toneAt(i).muted}>{s.focus}</p>
                   {s.questionIds.length > 0 && (
-                    <p className="mt-1 font-mono text-xs text-board-700">{s.questionIds.join(" · ")}</p>
+                    <p className={clsx("mt-1 font-mono text-xs", toneAt(i).heading)}>{s.questionIds.join(" · ")}</p>
                   )}
                 </li>
               ))}
@@ -116,7 +118,7 @@ export default function ProgressPage() {
         {recent.length ? (
           <div className="mt-3 overflow-x-auto rounded-xl border border-stone-200 bg-white">
             <table className="w-full text-left text-sm">
-              <thead className="bg-stone-50 text-xs uppercase text-stone-500">
+              <thead className="bg-board-950 text-xs uppercase text-board-100">
                 <tr>
                   <th className="px-4 py-2">Question</th>
                   <th className="px-4 py-2">Mark</th>
@@ -125,10 +127,10 @@ export default function ProgressPage() {
                 </tr>
               </thead>
               <tbody>
-                {recent.map((a) => (
-                  <tr key={a.id} className="border-t border-stone-100 align-top">
+                {recent.map((a, i) => (
+                  <tr key={a.id} className={clsx("border-t align-top", toneAt(i).card)}>
                     <td className="px-4 py-2">
-                      <Link href={`/practice#${a.questionId}`} className="font-mono text-board-700 hover:underline">
+                      <Link href={`/practice#${a.questionId}`} className={clsx("font-mono underline-offset-2 hover:underline", toneAt(i).heading)}>
                         {a.questionId}
                       </Link>
                     </td>
@@ -137,9 +139,9 @@ export default function ProgressPage() {
                     </td>
                     <td className="px-4 py-2 font-mono text-xs">
                       {a.breakdown?.map((b) => `${b.code}${b.awarded ? "✓" : "✗"}`).join(" ") ?? "—"}
-                      {a.comment && <p className="mt-1 font-sans text-stone-600">{a.comment}</p>}
+                      {a.comment && <p className={clsx("mt-1 font-sans", toneAt(i).muted)}>{a.comment}</p>}
                     </td>
-                    <td className="px-4 py-2 text-stone-600">{a.markedBy === "examiner" ? "Examiner agent" : "Page"}</td>
+                    <td className={clsx("px-4 py-2", toneAt(i).muted)}>{a.markedBy === "examiner" ? "Examiner agent" : "Page"}</td>
                   </tr>
                 ))}
               </tbody>

@@ -8,6 +8,7 @@ import { passmark } from "@/lib/passmark/store";
 import { usePassMark } from "@/lib/passmark/use-passmark";
 import { askAssistant } from "@/lib/passmark/ask";
 import { SymbolBar } from "./symbol-bar";
+import { toneAt } from "@/lib/card-tones";
 
 const DIFFICULTY_STYLE: Record<Question["difficulty"], string> = {
   easy: "bg-board-100 text-board-800",
@@ -21,6 +22,7 @@ export function QuestionCard({ question, index }: { question: Question; index: n
   const [showSolution, setShowSolution] = useState(false);
   const [asked, setAsked] = useState<boolean | null>(null);
   const answerBox = useRef<HTMLTextAreaElement>(null);
+  const tone = toneAt(index);
 
   const draft = state.drafts[question.id] ?? "";
   const lastAttempt = [...state.attempts].reverse().find((a) => a.questionId === question.id);
@@ -38,21 +40,21 @@ export function QuestionCard({ question, index }: { question: Question; index: n
   return (
     <article
       id={question.id}
-      className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"
+      className={clsx("rounded-2xl border p-5 shadow-sm", tone.card)}
       aria-labelledby={`${question.id}-title`}
     >
       <header className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="font-mono font-semibold text-board-800">{question.id}</span>
+        <span className={clsx("font-mono font-semibold", tone.heading)}>{question.id}</span>
         <span className={clsx("rounded-full px-2 py-0.5 font-medium", DIFFICULTY_STYLE[question.difficulty])}>
           {question.difficulty}
         </span>
-        <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-600">{question.type}</span>
-        <span className="ml-auto text-stone-500">
+        <span className="rounded-full bg-white px-2 py-0.5 text-stone-700">{question.type}</span>
+        <span className={clsx("ml-auto", tone.muted)}>
           {question.marks} mark{question.marks > 1 ? "s" : ""}
         </span>
       </header>
       <h3 id={`${question.id}-title`} className="mt-3 text-base font-medium leading-relaxed">
-        <span className="mr-2 text-stone-400">{index + 1}.</span>
+        <span className={clsx("mr-2", tone.muted)}>{index + 1}.</span>
         {question.prompt}
       </h3>
 
@@ -68,11 +70,11 @@ export function QuestionCard({ question, index }: { question: Question; index: n
                   onClick={() => choose(opt.key)}
                   disabled={!!chosen}
                   className={clsx(
-                    "flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left text-sm transition-colors",
+                    "flex w-full items-center gap-3 rounded-lg border bg-white px-3 py-2 text-left text-sm text-ink transition-colors",
                     !chosen && "border-stone-200 hover:border-board-300 hover:bg-board-50",
                     chosen && isCorrect && "border-board-500 bg-board-50",
                     chosen && isChosen && !isCorrect && "border-redpen bg-red-50",
-                    chosen && !isChosen && !isCorrect && "border-stone-200 opacity-60",
+                    chosen && !isChosen && !isCorrect && "border-stone-200 opacity-70",
                   )}
                 >
                   <span className="grid size-6 shrink-0 place-items-center rounded-full bg-stone-100 text-xs font-semibold">
@@ -88,7 +90,7 @@ export function QuestionCard({ question, index }: { question: Question; index: n
         </ul>
       ) : (
         <div className="mt-4">
-          <label htmlFor={`${question.id}-answer`} className="text-sm font-medium text-stone-700">
+          <label htmlFor={`${question.id}-answer`} className="text-sm font-medium">
             Your working
           </label>
           <SymbolBar target={answerBox} onChange={(text) => passmark.saveDraft(question.id, text)} />
@@ -106,16 +108,16 @@ export function QuestionCard({ question, index }: { question: Question; index: n
               type="button"
               onClick={askExaminer}
               disabled={!draft.trim()}
-              className="inline-flex items-center gap-2 rounded-lg bg-board-800 px-4 py-2 text-sm font-semibold text-white hover:bg-board-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className={clsx("inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50", tone.button)}
             >
               <MessageSquareText className="size-4" aria-hidden />
               Ask the examiner to mark this
             </button>
             {asked === true && (
-              <span className="text-xs text-stone-600">Your request is in the chat box. Press Enter to send it.</span>
+              <span className={clsx("text-xs", tone.muted)}>Your request is in the chat box. Press Enter to send it.</span>
             )}
             {asked === false && (
-              <span className="text-xs text-stone-600">Add your AI key in the assistant&apos;s settings first.</span>
+              <span className={clsx("text-xs", tone.muted)}>Add your AI key in the assistant&apos;s settings first.</span>
             )}
           </div>
         </div>
@@ -123,10 +125,10 @@ export function QuestionCard({ question, index }: { question: Question; index: n
 
       {lastAttempt && (
         <p className="mt-3 text-sm">
-          <span className="font-semibold text-board-800">
+          <span className={clsx("font-semibold", tone.heading)}>
             Last mark: {lastAttempt.marksAwarded}/{lastAttempt.maxMarks}
           </span>
-          {lastAttempt.comment && <span className="text-stone-600"> — {lastAttempt.comment}</span>}
+          {lastAttempt.comment && <span className={tone.muted}> — {lastAttempt.comment}</span>}
         </p>
       )}
 
@@ -134,13 +136,13 @@ export function QuestionCard({ question, index }: { question: Question; index: n
         <button
           type="button"
           onClick={() => setShowSolution((v) => !v)}
-          className="text-sm font-medium text-board-700 underline-offset-2 hover:underline"
+          className={clsx("text-sm font-medium underline underline-offset-2", tone.heading)}
           aria-expanded={showSolution}
         >
           {showSolution ? "Hide worked solution" : "Show worked solution"}
         </button>
         {showSolution && (
-          <p className="mt-2 rounded-lg bg-chalk-100 px-3 py-2 text-sm text-stone-800">{question.workedSolution}</p>
+          <p className="mt-2 rounded-lg bg-white px-3 py-2 text-sm text-ink">{question.workedSolution}</p>
         )}
       </div>
     </article>

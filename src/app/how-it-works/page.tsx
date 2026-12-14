@@ -165,7 +165,7 @@ export default function HowItWorksPage() {
         <h2 id="agents" className="font-display text-2xl font-semibold text-board-900">The agents</h2>
         <div className="mt-4 overflow-x-auto rounded-xl border border-stone-200 bg-white">
           <table className="w-full text-left text-sm">
-            <thead className="bg-stone-50 text-xs uppercase text-stone-500">
+            <thead className="bg-board-950 text-xs uppercase text-board-100">
               <tr>
                 <th className="px-4 py-2">Agent</th>
                 <th className="px-4 py-2">Role</th>
@@ -173,11 +173,11 @@ export default function HowItWorksPage() {
               </tr>
             </thead>
             <tbody>
-              {AGENTS.map(([name, role, text]) => (
-                <tr key={name} className="border-t border-stone-100 align-top">
-                  <td className="px-4 py-2 font-mono text-board-800">{name}</td>
+              {AGENTS.map(([name, role, text], i) => (
+                <tr key={name} className={clsx("border-t align-top", toneAt(i).card)}>
+                  <td className={clsx("px-4 py-2 font-mono", toneAt(i).heading)}>{name}</td>
                   <td className="whitespace-nowrap px-4 py-2">{role}</td>
-                  <td className="px-4 py-2 text-stone-700">{text}</td>
+                  <td className={clsx("px-4 py-2", toneAt(i).muted)}>{text}</td>
                 </tr>
               ))}
             </tbody>
@@ -192,7 +192,7 @@ export default function HowItWorksPage() {
         </p>
         <div className="mt-4 overflow-x-auto rounded-xl border border-stone-200 bg-white">
           <table className="w-full text-left text-sm">
-            <thead className="bg-stone-50 text-xs uppercase text-stone-500">
+            <thead className="bg-board-950 text-xs uppercase text-board-100">
               <tr>
                 <th className="px-4 py-2">Action</th>
                 <th className="px-4 py-2">Effect</th>
@@ -200,23 +200,23 @@ export default function HowItWorksPage() {
               </tr>
             </thead>
             <tbody>
-              {ACTIONS.map(([name, effect, text]) => (
-                <tr key={name} className="border-t border-stone-100 align-top">
-                  <td className="px-4 py-2 font-mono text-board-800">{name}</td>
+              {ACTIONS.map(([name, effect, text], i) => (
+                <tr key={name} className={clsx("border-t align-top", toneAt(i).card)}>
+                  <td className={clsx("px-4 py-2 font-mono", toneAt(i).heading)}>{name}</td>
                   <td className="px-4 py-2">
                     <span
                       className={
                         effect === "read"
                           ? "rounded-full bg-board-100 px-2 py-0.5 text-xs text-board-800"
                           : effect === "write"
-                            ? "rounded-full bg-chalk-100 px-2 py-0.5 text-xs text-chalk-600"
+                            ? "rounded-full bg-chalk-100 px-2 py-0.5 text-xs text-amber-900"
                             : "rounded-full bg-red-50 px-2 py-0.5 text-xs text-redpen"
                       }
                     >
                       {effect}
                     </span>
                   </td>
-                  <td className="px-4 py-2 text-stone-700">{text}</td>
+                  <td className={clsx("px-4 py-2", toneAt(i).muted)}>{text}</td>
                 </tr>
               ))}
             </tbody>
