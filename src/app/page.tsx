@@ -45,8 +45,8 @@ export default function Home() {
             <div className="hero-crossfade absolute inset-0">
               <UnsplashImage photo={PHOTOS.deskClass} sizes="(min-width: 1024px) 820px, 100vw" />
             </div>
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-board-950 via-board-950/75 to-board-950/10" />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-board-950/70 via-board-950/20 to-transparent" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-board-950 via-board-950/55 to-transparent" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-board-950/55 via-board-950/10 to-transparent" />
           </div>
 
           <div className="flex min-h-[560px] flex-col justify-end px-6 pb-10 pt-48 sm:px-10 @3xl:min-h-[600px] @3xl:pb-12">
